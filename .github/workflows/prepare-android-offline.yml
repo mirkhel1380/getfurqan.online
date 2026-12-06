@@ -1,8 +1,5 @@
 name: Prepare Android offline publisher archive
 on:
-  push:
-    branches: [android-offline-preparation]
-    paths: ['mobile/scripts/collect-quranenc.py', '.github/workflows/prepare-android-offline.yml']
   workflow_dispatch:
 permissions:
   contents: read

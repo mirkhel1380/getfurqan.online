@@ -2,13 +2,13 @@ name: Check Android offline preparation code
 on:
   push:
     branches: [android-offline-preparation]
-    paths: ['.github/workflows/android-offline-code-check.yml', 'mobile/src/**', 'mobile/scripts/**', 'mobile/android/**', 'mobile/package*.json']
+    paths: ['.github/workflows/android-offline-code-check.yml', 'mobile/src/**', 'mobile/scripts/**', 'mobile/android/**', 'mobile/package*.json', 'mobile/installed-*-lock.json', 'mobile/notices/**']
 permissions:
   contents: read
 jobs:
   baseline:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: mobile
@@ -31,15 +31,36 @@ jobs:
           node --check src/installed-quranenc.mjs
           node --check scripts/install-quranenc.mjs
           node --check scripts/check-installed-quranenc.mjs
-          python3 -m py_compile scripts/collect-quranenc.py scripts/installed_quranenc.py scripts/verify-android-apk.py
+          node --check scripts/install-core-font.mjs
+          python3 -m py_compile scripts/collect-quranenc.py scripts/installed_quranenc.py scripts/installed_base.py scripts/verify-android-apk.py
       - name: Verify unchanged shared bundle and existing functions
         run: |
           npm run build
+          npm run check
+      - name: Verify Android base without bulk study or audio downloads
+        run: |
+          npm run build:android
           npm run check
       - run: npx cap sync android
       - name: Download verified Gradle distribution
         run: bash ../scripts/bootstrap-android-gradle.sh
         working-directory: mobile/android
-      - name: Compile native changes and run Android unit checks
-        run: bash ./gradlew --no-daemon testDebugUnitTest testReleaseUnitTest
+      - name: Compile internal trial and run Android unit checks
+        run: bash ./gradlew --no-daemon testDebugUnitTest testReleaseUnitTest assembleDebug
         working-directory: mobile/android
+      - name: Inspect actual internal APK assets and signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          python3 scripts/verify-android-apk.py android/app/build/outputs/apk/debug/app-debug.apk \
+            --aapt "$sdk_tools/aapt" --apksigner "$sdk_tools/apksigner" > android/app/build/outputs/apk/debug/apk-verification.json
+          cat android/app/build/outputs/apk/debug/apk-verification.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Android-internal-reading-preparation
+          path: |
+            mobile/android/app/build/outputs/apk/debug/app-debug.apk
+            mobile/android/app/build/outputs/apk/debug/apk-verification.json
+          if-no-files-found: error
+          retention-days: 7

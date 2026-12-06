@@ -19,9 +19,6 @@ def verify_installed_quranenc(read):
         assert read(name)==(mobile/'dist'/name).read_bytes(),name
     for name in ['reader.html','study.html']:
         assert read(name).count(b'<script src="/app-installed-quranenc.js"></script>')==1
-    font=read('installed-quranenc/uthmanic-hafs18.woff2')
-    assert len(font)==87760 and hashlib.sha256(font).hexdigest()=='8c00e7a7d5f773bcfb1642fdcfba505dbd81975fef39f14718827a32d075020c'
-    assert read('installed-quranenc/KFGQPC-FONT-LICENSE.txt')==(mobile/'notices/kfgqpc-hafs18.txt').read_bytes()
     return {'translation_style_editions':len(lock['translations']),
             'saadi_source_archives':len(lock['tafsirs']),
             'blocked_editions':lock['blocked'],

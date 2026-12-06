@@ -7,7 +7,7 @@ import {installedQuranEncFetch} from '../src/installed-quranenc.mjs';
 
 const mobile=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),out=path.join(mobile,'dist');
 const present=await fs.access(path.join(out,'installed-quranenc/manifest.json')).then(()=>true).catch(()=>false);
-if(!present){console.log('QuranEnc checks: shared/iOS bundle is unchanged; Android additions are not enabled.');process.exit(0);}
+if(!present){console.log('QuranEnc study archive is not included in this build; no offline study claim is made.');process.exit(0);}
 const lock=JSON.parse(await fs.readFile(path.join(mobile,'installed-quranenc-lock.json')));
 assert.deepEqual(JSON.parse(await fs.readFile(path.join(out,'installed-quranenc/manifest.json'))),lock);
 const catalog=JSON.parse(await fs.readFile(path.join(mobile,'src/offline-catalog.json'))),counts=new Map(catalog.chapters.map(c=>[c.id,c.verses_count]));
@@ -72,9 +72,9 @@ assert.deepEqual([...totals.keys()].sort(),[...lock.translations].sort());
 for(const count of totals.values())assert.equal(count,6236,'Partial translations must never be shipped as complete');
 assert.deepEqual([...tafsirs].sort(),[...lock.tafsirs].sort());
 assert.equal(external,0);
-const font=await fs.readFile(path.join(out,'installed-quranenc/uthmanic-hafs18.woff2'));
+const font=await fs.readFile(path.join(out,'installed-fonts/uthmanic-hafs18.woff2'));
 assert.equal(font.length,87760);assert.equal(createHash('sha256').update(font).digest('hex'),'8c00e7a7d5f773bcfb1642fdcfba505dbd81975fef39f14718827a32d075020c');
-assert.deepEqual(await fs.readFile(path.join(out,'installed-quranenc/KFGQPC-FONT-LICENSE.txt')),await fs.readFile(path.join(mobile,'notices/kfgqpc-hafs18.txt')));
+assert.deepEqual(await fs.readFile(path.join(out,'installed-fonts/KFGQPC-FONT-LICENSE.txt')),await fs.readFile(path.join(mobile,'notices/kfgqpc-hafs18.txt')));
 for(const kind of ['missing','corrupt']){
  let requests=0;
  const broken=installedQuranEncFetch({origin,lock,fetch:async url=>{requests++;assert.ok(String(url).startsWith(origin+'/installed-quranenc/'));return kind==='missing'?new Response('',{status:404}):new Response('damaged');}});

@@ -6,7 +6,7 @@ Owner decision, 6 December 2026: reduce the initial download by separating readi
 | --- | --- | --- |
 | Quran reading and its matching fonts | Included in the initial Android installation; readable on first launch without internet | Not yet completed. Current scripts/fonts still need their network source; exact-source bundling rights and data verification remain unresolved. |
 | Existing hadith collections | Included in the initial installation | The internal hadith build includes 10 collections and 64 existing editions. The public APK/QR has not been updated to this draft. |
-| Owned articles and topics | Included in the initial installation | Text is already copied into the native bundle. Exact offline quotation-font handling is prepared in the Android draft. |
+| Owned articles and topics | Included in the initial installation | Text is already copied into the native bundle. The Android base now includes the byte-identical v18 quotation font and its complete notice, independently of optional translation/tafsir archives. |
 | Human recitation by the existing three reciters | Excluded from the installer; explicit user-selected downloads | Existing Downloads supports per-surah downloads, local playback, resume, integrity checks and deletion. Internet is required for the chosen download, then completed saved recordings can play offline. The current quota is 200 MiB. |
 | Other study features and account sync | Preserve their current behavior | Translations, tafsir, prayer calendars and account services must not be described as offline merely because their pages are installed. |
 
@@ -17,3 +17,9 @@ This design removes the multi-gigabyte recitation payload from the initial APK. 
 The earlier all-reciter bundled-audio size research is no longer a release blocker for the base installer. Reliable original text, matching fonts, permissions and a real network-disabled first-launch test remain necessary before claiming the Quran reading requirement is complete.
 
 The current public APK and QR destination remain unchanged. This document records the revised scope; it is not a release announcement.
+
+## Implemented base build
+
+`npm run build:android` includes all existing hadith editions, owned articles, local language dictionaries and the exact v18 quotation font. It excludes recitation files and does not require a bulk QuranEnc archive. `npm run build:android:study` remains an explicit developer-only option requiring its own reviewed source lock. Neither command implies the Quran reader has become offline.
+
+The internal CI build compiles a trial APK, verifies its real packaged files, checks all 13 preserved reading-file hashes, and records actual installer bytes. No public download/QR is updated by draft CI. The common 180-file interface/source checkpoint remains unchanged.

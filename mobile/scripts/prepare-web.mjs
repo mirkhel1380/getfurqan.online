@@ -14,12 +14,17 @@ import { offlinePage } from './offline-page.mjs';
 import { verifyPreservedBundle } from './verify-preserved-bundle.mjs';
 import { installHadith } from './install-hadith.mjs';
 import { installQuranEnc } from './install-quranenc.mjs';
+import { installCoreFont } from './install-core-font.mjs';
 
 const mobile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.dirname(mobile);
 export const source = await fs.access(path.join(root, 'dist/reader.html')).then(() => path.join(root, 'dist')).catch(() => root);
 const out = path.join(mobile, 'dist');
-const androidOffline = process.argv.includes('--android-offline');
+const flags = new Set(process.argv.slice(2));
+if ([...flags].some(flag => !['--android-base', '--installed-study'].includes(flag))) throw Error('Unknown mobile build option');
+const androidBase = flags.has('--android-base');
+const installedStudy = flags.has('--installed-study');
+if (installedStudy && !androidBase) throw Error('Installed study archives are Android-only');
 const accountFiles=new Set(['auth-config.js','auth-client.js','auth.css','password-visibility.js','reading-sync-ui.js']);
 const excluded = /^(?:admin|account|auth(?:-|\.)|login|register|reset-password|forgot-password|password-visibility|contact(?:-|\.)|reading-sync)/;
 const svg = inner => `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
@@ -173,7 +178,16 @@ for (const name of ['hadith.html', 'hadith-book.html']) {
  const html = await fs.readFile(file, 'utf8');
  await fs.writeFile(file, html.replace('<head>', '<head><script src="/app-installed-hadith.js"></script>'));
 }
-if (androidOffline) {
+if (androidBase) {
+ await installCoreFont(out);
+ await fs.writeFile(path.join(out,'app-installed-content.json'),JSON.stringify({
+  schema:1,platform:'android',hadithEditions:64,ownedArticles:true,quotationFont:true,
+  quranReadingOffline:false,studyArchives:installedStudy,
+  bundledRecitationFiles:0,recitationDelivery:'user-selected-surah-downloads',
+  downloadQuotaBytes:200*1024*1024
+ },null,2));
+}
+if (installedStudy) {
  await installQuranEnc(out);
  await build({entryPoints:[path.join(mobile,'src/app-installed-quranenc.js')],bundle:true,format:'iife',target:['chrome109'],outfile:path.join(out,'app-installed-quranenc.js'),legalComments:'eof'});
  for (const name of ['reader.html','study.html']) {

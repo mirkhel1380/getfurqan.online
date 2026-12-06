@@ -1,0 +1,88 @@
+{
+  "scope": "Independent author source and exact per-verse UTF-8 equality audit only; no Quran source text normalized, rewritten or bundled.",
+  "author_repository": "https://github.com/marwan/indopak-quran-text",
+  "author_history_commits": 12,
+  "author_head": "43e1abddc63b77d8bcedcaf9c2869718fb896869",
+  "source_commit": "739f6e707adee3b11070bed50aaa2e1ec73d6714",
+  "source_data_path": "Data/Madinah Version v.9.6.1/Ayah by Ayah/Indopak.v.9.6-Madinah-Ayah by Ayah.txt",
+  "source_data_sha256": "0389be2f47a46e413b29958f0c60e55e8f7b286d05ce30154c39ff5701570d25",
+  "source_numbered_path": "Data/Madinah Version v.9.6.1/Ayah by Ayah/Indopak.v.9.6-Madinah-Ayah by Ayah with Ayah Numbers.txt",
+  "source_numbered_sha256": "299fdbee962b616ae8fdc87de62f4b9bfc2871fba85f1cef30df294a8af0b914",
+  "qf_comparison": {
+    "url": "https://api.quran.com/api/v4/quran/verses/indopak_nastaleeq",
+    "bytes": 1774400,
+    "sha256": "d257ef1f7dc09adc9e7cb1d88b579949750507d24ce5a0809ce07d8ae8db1a16",
+    "usage": "Temporary read-only comparison, not a redistributable source",
+    "matches_existing_corpus_review_hash": true
+  },
+  "equality": {
+    "records": 6236,
+    "all_unique_source_reference_keys_match_qf_order": true,
+    "numbered_and_unnumbered_source_texts_equal": true,
+    "comparison": "Original per-verse UTF-8 bytes; record boundaries/reference metadata excluded; no Unicode normalization or mark replacement",
+    "exact_equal": 3082,
+    "different": 3154
+  },
+  "expected_existing_font": {
+    "family": "indopak",
+    "page": null,
+    "file": "indopak.woff2",
+    "url": "https://verses.quran.foundation/fonts/quran/hafs/nastaleeq/indopak/indopak-nastaleeq-waqf-lazim-v4.2.1.woff2",
+    "bytes": 83560,
+    "sha256": "ca2a573bd46af4a03f208ebfbaa0336242d0ea4199f1e20b1f06e1e2a1d87900",
+    "cmap_codepoints": 835
+  },
+  "historical_woff2_fonts": [
+    {
+      "path": "Fonts/v4.2.2 - COMPACT SPACING/With Waqf Lazim Indicator/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPACT.woff2",
+      "bytes": 78932,
+      "sha256": "950d073e3f3c592970114df45fd9a4829bd8c286602543cc4cf32e0e9eaca479"
+    },
+    {
+      "path": "Fonts/v4.2.2 - COMPACT SPACING/Without Waqf Lazim Indicator/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-COMPACT.woff2",
+      "bytes": 77476,
+      "sha256": "60457dff7d1192fecdc88d8a78e3b55906ad1f6b8ea945a4d25f875efb11546c"
+    },
+    {
+      "path": "Fonts/v4.2.2 - COMPRESSED SPACING/With Waqf Lazim Indicator/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED.woff2",
+      "bytes": 78784,
+      "sha256": "b8c761b2fa5732278851c563c1cd5b63e93a0aa52667834dc053fe071b8fc759"
+    },
+    {
+      "path": "Fonts/v4.2.2 - COMPRESSED SPACING/Without Waqf Lazim Indicator/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-COMPRESSED.woff2",
+      "bytes": 77440,
+      "sha256": "5256fa80ffad0222424396b53fd95682fb5ebf45e7b93b7b24ce1bf0db5fe4af"
+    },
+    {
+      "path": "Fonts/v4.2.2 - NORMAL SPACING/With Waqf Lazim Indicator/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.woff2",
+      "bytes": 78672,
+      "sha256": "01f10434c0f0e30303647603e0018fb9fe08b81e3e7716804e00dfc37d2b5a7c"
+    },
+    {
+      "path": "Fonts/v4.2.2 - NORMAL SPACING/Without Waqf Lazim Indicator/AlQuran-IndoPak-by-QuranWBW.v.4.2.2.woff2",
+      "bytes": 77596,
+      "sha256": "83de30ef38464fab60f1950623ac62e91d3b3a2eea163d0590d2b84519bd671e"
+    }
+  ],
+  "historical_fonts_matching_expected_hash": [],
+  "font_metadata_source": {
+    "commit": "739f6e707adee3b11070bed50aaa2e1ec73d6714",
+    "path": "Fonts/v4.2.2 - NORMAL SPACING/With Waqf Lazim Indicator/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL.ttf",
+    "name_table": {
+      "0": "© Al Qalam © Ghandhara © KFGQPC © Ayman Siddiqui © Credits: Abdul Majeed Khan, Arif Karim, Shakir-ul-Qadree, Jawad",
+      "1": "AlQuran IndoPak by QuranWBW",
+      "3": "AlQuran IndoPak by QuranWBW:Version 2.100",
+      "5": "Version 2.100;November 26, 2022;FontCreator 14.0.0.2883 64-bit",
+      "13": "This font AlQuran-IndoPak-by-QuranWBW is made by Ayman Siddiqui and is based on Al Qalam Quran Majeed and Al Qalam Quran Majeed Web fonts, specially adjusted and edited to work with Special Naskh Nastaleeq (IndoPak) Quran Text of www.QuranWBW.com. The Ayah Numbers have been made using glyps of Nastaleeq Font by King Fahad Glorious Quran Printing Complex (KFGQPC), and other unknown contributors may also have made efforts either directly or indirectly.\n\n[Made only for Sadaqa-e-Jaria purposes. No Copyright infringement intended.]\n\nNOT FOR SALE, NOT FOR MODIFICATION, NOT FOR DISTRIBUTION OR NOT FOR DEVELOPMENT WITHOUT WRITTEN NOTICE BY QURANWBW.COM\n\nE-mail: quranwbw@gmail.com.",
+      "14": "quranwbw.com E-mail: quranwbw[at]gmail.com"
+    }
+  },
+  "readme_notice": "Made by Ayman Siddiqui and R. Siddiqua for www.QuranWBW.com and www.Quran.com for Sadaqa-e-Jaria purposes only. DO NOT SELL, MANIPULATE, DISTRIBUTE WITHOUT CREDITS OR TAMPER IN ANY FORM OR MANNER.",
+  "blockers": [
+    "Bundled font nameID13 requires written QuranWBW notice before distribution or development; README attribution notice alone is insufficient clearance.",
+    "No exact existing v4.2.1-WL WOFF2 binary found in complete 12-commit primary author repository history. Earlier source f06f9428125666928377a288853598fe1cbaa453 has explicit DO NOT USE notice; later 739f6e7 introduces v4.2.2 filenames.",
+    "Primary author Madinah data differs from existing QF IndoPak text at 3154 of 6236 verse references; cannot substitute under exact-preservation constraint.",
+    "Current author-linked QUL script/font pages require free-account downloads and label licence Not yet confirmed. No account or separate permission grant is known."
+  ],
+  "review_date": "2026-12-06"
+}

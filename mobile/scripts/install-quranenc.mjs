@@ -44,21 +44,6 @@ export async function installQuranEnc(out){
   }
  }));
  await fs.copyFile(path.join(mobile,'installed-quranenc-lock.json'),path.join(target,'manifest.json'));
- const font={url:'https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/e35e7b590ba68ff451f32aba92a8f078fd11966f/hafs/font/hafs.18.woff2',bytes:87760,sha256:'8c00e7a7d5f773bcfb1642fdcfba505dbd81975fef39f14718827a32d075020c'};
- const cachedFont=path.join(cache,'uthmanic-hafs18.woff2');
- const fontInfo=await fs.lstat(cachedFont).catch(()=>null);
- if(fontInfo&&!fontInfo.isFile())throw Error('Invalid cached font');
- let fontBytes=fontInfo?await fs.readFile(cachedFont):null;
- if(!fontBytes||fontBytes.length!==font.bytes||sha(fontBytes)!==font.sha256){
-  const response=await fetch(font.url,{signal:AbortSignal.timeout(30000),credentials:'omit',redirect:'error'});
-  if(!response.ok)throw Error('Independent v18 font unavailable');
-  fontBytes=Buffer.from(await response.arrayBuffer());
-  if(fontBytes.length!==font.bytes||sha(fontBytes)!==font.sha256)throw Error('Independent v18 font differs from existing font');
-  await fs.writeFile(cachedFont,fontBytes);
- }
- await fs.writeFile(path.join(target,'uthmanic-hafs18.woff2'),fontBytes);
- await fs.copyFile(path.join(mobile,'notices/kfgqpc-hafs18.txt'),path.join(target,'KFGQPC-FONT-LICENSE.txt'));
- await fs.writeFile(path.join(target,'font-source.json'),JSON.stringify({...font,license:'KFGQPC embedded EULA; unmodified font version0.18'},null,2));
- console.log('Installed original QuranEnc responses: '+lock.translations.length+' translation-style editions and '+lock.tafsirs.length+' Saadi source archives; published gaps retained. Exact independent v18 font included.');
+ console.log('Installed original QuranEnc responses: '+lock.translations.length+' translation-style editions and '+lock.tafsirs.length+' Saadi source archives; published gaps retained.');
  return lock;
 }

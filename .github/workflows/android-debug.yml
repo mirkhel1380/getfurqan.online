@@ -2,7 +2,7 @@ name: Al Furqan Android trial
 on:
   push:
     branches: [main]
-    paths: ['mobile/android/**', 'mobile/src/**', 'mobile/scripts/**', 'mobile/package*.json', 'mobile/installed-hadith-lock.json', 'mobile/installed-quranenc-lock.json', 'mobile/compatibility-baseline.json', '.github/workflows/android-debug.yml']
+    paths: ['mobile/android/**', 'mobile/src/**', 'mobile/scripts/**', 'mobile/package*.json', 'mobile/installed-hadith-lock.json', 'mobile/installed-font-lock.json', 'mobile/notices/**', 'mobile/installed-quranenc-lock.json', 'mobile/compatibility-baseline.json', '.github/workflows/android-debug.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,11 +28,6 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm ci --no-audit --no-fund
-      - name: Restore integrity-checked publisher source cache
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: mobile/.cache/installed-quranenc
-          key: quranenc-v1-${{ hashFiles('mobile/installed-quranenc-lock.json') }}
       - run: npm run build:android
       - run: npm run check
       - run: python3 scripts/check-android-signature.py

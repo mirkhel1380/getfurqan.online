@@ -14,24 +14,24 @@ import java.util.Collections;
 public final class InstalledFontWebViewClient extends BridgeWebViewClient {
     private static final String SOURCE = "https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2";
     private final Bridge appBridge;
-    private final boolean installedStudy;
+    private final boolean installedFont;
 
     public InstalledFontWebViewClient(Bridge bridge) {
         super(bridge); appBridge = bridge;
         boolean present;
-        try (InputStream manifest = bridge.getContext().getAssets().open("public/installed-quranenc/manifest.json")) { present = manifest.read() >= 0; }
+        try (InputStream manifest = bridge.getContext().getAssets().open("public/installed-fonts/manifest.json")) { present = manifest.read() >= 0; }
         catch (IOException legacySharedBundle) { present = false; }
-        installedStudy = present;
+        installedFont = present;
     }
 
     @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-        if (!installedStudy || !"GET".equals(request.getMethod()) || !SOURCE.equals(request.getUrl().toString())) {
+        if (!installedFont || !"GET".equals(request.getMethod()) || !SOURCE.equals(request.getUrl().toString())) {
             return super.shouldInterceptRequest(view, request);
         }
         try {
             return new WebResourceResponse("font/woff2", null, 200, "OK",
                 Collections.singletonMap("Access-Control-Allow-Origin", "*"),
-                appBridge.getContext().getAssets().open("public/installed-quranenc/uthmanic-hafs18.woff2"));
+                appBridge.getContext().getAssets().open("public/installed-fonts/uthmanic-hafs18.woff2"));
         } catch (IOException missing) {
             return new WebResourceResponse("font/woff2", null, 503, "Installed font unavailable",
                 Collections.singletonMap("Access-Control-Allow-Origin", "*"), new ByteArrayInputStream(new byte[0]));
