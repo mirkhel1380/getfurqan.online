@@ -23,3 +23,7 @@ The current public APK and QR destination remain unchanged. This document record
 `npm run build:android` includes all existing hadith editions, owned articles, local language dictionaries and the exact v18 quotation font. It excludes recitation files and does not require a bulk QuranEnc archive. `npm run build:android:study` remains an explicit developer-only option requiring its own reviewed source lock. Neither command implies the Quran reader has become offline.
 
 The internal CI build compiles a trial APK, verifies its real packaged files, checks all 13 preserved reading-file hashes, and records actual installer bytes. No public download/QR is updated by draft CI. The common 180-file interface/source checkpoint remains unchanged.
+
+## Internal trial evidence
+
+The base trial passed build, native unit checks and actual APK inspection in [run 47688378018](https://github.com/mirkhel1380/getfurqan.online/actions/runs/47688378018), using source `a01161d54b59399e5d3e565cf22fc7ef5729260e`. Its APK is **84,510,551 bytes** (84.5 MB / 80.6 MiB), with no recordings. This is the current hadith/article preparation size, **not the final size with all Quran scripts and fonts included**. [The saved report](android-base-build-verification.json) explicitly records Quran reading as not offline and physical-device testing as pending.

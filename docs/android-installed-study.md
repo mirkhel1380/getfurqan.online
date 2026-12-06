@@ -1,6 +1,6 @@
 # Android installed study data — preparation
 
-The interactive executor became unavailable during capture. The first GitHub source-audit run failed on the publisher's initial HTTP request with 403. No complete manifest or new APK has been validated for this preparation. Existing public downloads remain on the previously verified release. This branch is a draft until source acquisition and Android checks pass.
+The optional QuranEnc archive is still unvalidated: source capture was interrupted and two GitHub collection runs returned HTTP 403 on the initial publisher request. No complete study lock exists. This does not block the new lighter base build, whose compiled internal trial passed CI at commit `a01161d54b59399e5d3e565cf22fc7ef5729260e` (run 47688378018). Its APK is 84,510,551 bytes. See [the build verification](android-base-build-verification.json). The public download remains unchanged and Quran first-launch offline reading remains incomplete.
 
 The owner has deferred iOS. The revised Android target is offline Quran reading, hadith and articles in the base installer, with recitation downloaded only at the user's choice. See [the current packaging plan](android-offline-packaging.md). The initial reading requirement is still incomplete; this draft must not be promoted as a complete offline-reading release merely because source archives are bundled.
 
